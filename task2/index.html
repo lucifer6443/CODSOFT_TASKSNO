@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive introduction to recognizing phishing and social engineering.">
+  <title>Phishing Awareness | Cybersecurity Basics</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #536176;
+      --paper: #f4f7fb;
+      --surface: #fff;
+      --line: #dce4ef;
+      --blue: #1d4ed8;
+      --blue-dark: #153da7;
+      --red: #a4262c;
+      --green: #176b48;
+      --radius: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a { color: var(--blue-dark); }
+    a:focus-visible, button:focus-visible { outline: 3px solid #f4b400; outline-offset: 3px; }
+
+    .hero {
+      padding: 3.5rem max(1.25rem, calc((100% - 1080px) / 2));
+      background: #10233f;
+      color: #fff;
+    }
+
+    .eyebrow {
+      margin: 0 0 .4rem;
+      color: #a9c7ff;
+      font-size: .82rem;
+      font-weight: 750;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    h1 { max-width: 760px; margin: 0; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.08; }
+    .hero p:last-child { max-width: 690px; color: #d9e4f4; font-size: 1.1rem; }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 1.2rem;
+      padding: .8rem max(1.25rem, calc((100% - 1080px) / 2));
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    nav a { font-size: .94rem; font-weight: 650; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+
+    main { width: min(1080px, calc(100% - 2.5rem)); margin: 2rem auto 4rem; }
+    section { scroll-margin-top: 1rem; margin: 1.5rem 0; }
+    h2 { margin: 0 0 .4rem; font-size: 1.7rem; }
+    h3 { margin: 0 0 .45rem; font-size: 1.13rem; }
+    .intro { margin-top: 0; color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1rem; }
+    .card, .callout, .quiz {
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 5px 18px rgb(23 32 51 / 5%);
+    }
+
+    .card p:last-child, .callout p:last-child { margin-bottom: 0; }
+    .tag { display: inline-block; margin-bottom: .65rem; padding: .15rem .55rem; border-radius: 999px; background: #eaf0ff; color: var(--blue-dark); font-size: .78rem; font-weight: 750; }
+    .email { border-left: 4px solid #d9822b; }
+    .email blockquote { margin: .6rem 0; color: #37445a; }
+    .warning { border-left: 4px solid #cb4b45; }
+    .safe { border-left: 4px solid #2e8b63; }
+    .callout { margin-top: 1rem; }
+    .muted { color: var(--muted); }
+
+    .quiz { margin-top: 1rem; }
+    .question { padding: 1rem 0; border-top: 1px solid var(--line); }
+    .question:first-child { padding-top: 0; border-top: 0; }
+    .question p { margin: 0 0 .6rem; font-weight: 700; }
+    .answers { display: flex; flex-wrap: wrap; gap: .5rem; }
+    button {
+      padding: .55rem .8rem;
+      border: 1px solid #b9c6d8;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--blue); background: #f2f6ff; }
+    .feedback { min-height: 1.6em; margin: .5rem 0 0; font-weight: 650; }
+    .feedback.correct { color: var(--green); }
+    .feedback.incorrect { color: var(--red); }
+
+    footer { padding: 1.5rem 1.25rem; background: #10233f; color: #d9e4f4; text-align: center; }
+    footer p { max-width: 1080px; margin: auto; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Cybersecurity basics</p>
+    <h1>Pause. Check. Protect.</h1>
+    <p>Learn how to spot phishing, recognize social engineering, and choose a safer next step before you click, reply, or sign in.</p>
+  </header>
+
+  <nav aria-label="Page sections">
+    <a href="#email">Suspicious emails</a>
+    <a href="#login">Fake login pages</a>
+    <a href="#social">Social engineering</a>
+    <a href="#cases">Case studies</a>
+    <a href="#tips">Security tips</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+
+  <main>
+    <section id="email">
+      <h2>Spot the suspicious email</h2>
+      <p class="intro">Phishing messages try to make a risky action feel urgent, routine, or rewarding. Check the message independently instead of trusting its display name or links.</p>
+      <div class="grid">
+        <article class="card email">
+          <span class="tag">Training example</span>
+          <h3>“Action required: mailbox closes today”</h3>
+          <blockquote>
+            From: IT Support &lt;helpdesk@example.invalid&gt;<br>
+            Your account will be disabled in 30 minutes. Use the link below to verify your password.
+          </blockquote>
+          <p><strong>Warning signs:</strong> an unexpected deadline, a request to verify a password, and a sender or link that does not match your organization. The reserved <code>.invalid</code> domain here is illustrative.</p>
+        </article>
+        <article class="card warning">
+          <h3>Look for pressure and mismatches</h3>
+          <ul>
+            <li>Unexpected attachments, invoices, or account alerts.</li>
+            <li>Urgent threats, unusual rewards, or requests for secrecy.</li>
+            <li>A sender address that differs slightly from the real organization.</li>
+            <li>Links whose destination does not match the text or expected site.</li>
+            <li>Requests to share passwords, verification codes, or payment details.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="login">
+      <h2>Recognize a fake login page</h2>
+      <p class="intro">A convincing logo is not proof that a page is genuine. Never enter credentials just to see what happens.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Inspect before signing in</h3>
+          <ul>
+            <li>Navigate using a saved bookmark or type the known address yourself.</li>
+            <li>Check the complete domain name carefully; HTTPS alone does not establish trust.</li>
+            <li>Be wary of misspellings, extra words, odd subdomains, and unexpected redirects.</li>
+            <li>Stop if a page asks for unusual information or a one-time code unexpectedly.</li>
+          </ul>
+        </article>
+        <article class="card safe">
+          <h3>If something feels wrong</h3>
+          <p>Close the page. Open the service through its official app or a known bookmark, and contact the organization using a trusted channel. Report the message to your IT or security team.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="social">
+      <h2>Social engineering</h2>
+      <p class="intro">Social engineering manipulates trust and emotion rather than exploiting software. The request may arrive by email, text, phone, or in person.</p>
+      <div class="grid">
+        <article class="card"><h3>Impersonation</h3><p>Someone claims to be a manager, vendor, bank, or support agent and asks for an unusual favor.</p></article>
+        <article class="card"><h3>Urgency</h3><p>A caller pressures you to bypass normal approval or disclose a verification code immediately.</p></article>
+        <article class="card"><h3>Familiarity</h3><p>A message references a real project or colleague to make an unexpected link seem routine.</p></article>
+      </div>
+      <aside class="callout"><strong>Safe response:</strong> pause, verify the request through a separate trusted channel, and follow your organization's normal approval process. Do not use contact details supplied in the suspicious message.</aside>
+    </section>
+
+    <section id="cases">
+      <h2>Short case studies</h2>
+      <p class="intro">These fictional scenarios illustrate common warning signs and safer responses.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Fictional scenario</span>
+          <h3>The shared document</h3>
+          <p>A learner receives an unexpected “document shared” message and a sign-in prompt. They notice the sender is unfamiliar, close it, and confirm with the supposed colleague using a known chat channel.</p>
+          <p><strong>Takeaway:</strong> verify surprising file shares out of band.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Fictional scenario</span>
+          <h3>The urgent payment change</h3>
+          <p>A supplier email requests that a pending payment go to a new account before the end of the day. The employee follows the established callback and approval process rather than replying to the email.</p>
+          <p><strong>Takeaway:</strong> independently verify financial changes, even when the message looks familiar.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tips">
+      <h2>Everyday security tips</h2>
+      <div class="grid">
+        <article class="card"><h3>Use unique passwords</h3><p>Use a reputable password manager and enable multifactor authentication where available.</p></article>
+        <article class="card"><h3>Keep devices updated</h3><p>Install operating-system, browser, and application updates from trusted sources.</p></article>
+        <article class="card"><h3>Report, don't forward</h3><p>Use your organization's reporting process. If you entered credentials, contact support promptly and change the password through the legitimate site.</p></article>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <h2>Knowledge check</h2>
+      <p class="intro">Choose the safest response for each situation.</p>
+      <div class="quiz">
+        <div class="question" data-answer="b">
+          <p>1. An unexpected email says your account closes in 10 minutes and links to a sign-in page. What should you do?</p>
+          <div class="answers">
+            <button type="button" data-choice="a">Click quickly to avoid losing access</button>
+            <button type="button" data-choice="b">Open the service through a known bookmark and report the message</button>
+            <button type="button" data-choice="c">Reply and ask whether it is real</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="question" data-answer="c">
+          <p>2. A caller claiming to be support asks for your one-time sign-in code. What is safest?</p>
+          <div class="answers">
+            <button type="button" data-choice="a">Share it if they know your name</button>
+            <button type="button" data-choice="b">Read it out, then change your password</button>
+            <button type="button" data-choice="c">Do not share it; end the call and contact support using a trusted number</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="question" data-answer="a">
+          <p>3. A familiar vendor requests new bank details by email. What should you do?</p>
+          <div class="answers">
+            <button type="button" data-choice="a">Verify through a previously established contact and follow approval procedures</button>
+            <button type="button" data-choice="b">Reply to confirm the new details</button>
+            <button type="button" data-choice="c">Update the payment immediately because the sender looks familiar</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>For awareness and educational use. When in doubt, pause and contact your organization's security team through a trusted channel.</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".question").forEach((question) => {
+      const feedback = question.querySelector(".feedback");
+      question.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const correct = button.dataset.choice === question.dataset.answer;
+          feedback.textContent = correct
+            ? "Correct. Verify through a trusted channel and follow the safe reporting process."
+            : "Not the safest choice. Pause and verify independently before taking action.";
+          feedback.className = `feedback ${correct ? "correct" : "incorrect"}`;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
