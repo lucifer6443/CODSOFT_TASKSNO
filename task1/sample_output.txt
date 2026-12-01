@@ -1,0 +1,23 @@
+# SAMPLE OUTPUT - generated from synthetic packets using reserved example IPs (RFC 5737).
+# Command: python packet_analyzer.py -r demo.pcap
+
+  No  Time          Proto     Source                    Destination                 Len  Info
+--------------------------------------------------------------------------------------------------------------
+   1  14:13:20.000  ARP       192.0.2.1                 192.0.2.10                   42  who-has
+   2  14:13:20.137  DNS       192.0.2.10:51000          198.51.100.53:53             71  query example.com.
+   3  14:13:20.274  TCP       192.0.2.10:51234          203.0.113.20:80              54  flags=S
+   4  14:13:20.411  TCP       203.0.113.20:80           192.0.2.10:51234             54  flags=SA
+   5  14:13:20.548  HTTP      192.0.2.10:51234          203.0.113.20:80             101  request GET
+                    payload: [47 bytes hidden]
+   6  14:13:20.685  TCP       203.0.113.20:80           192.0.2.10:51234             92  flags=PA
+                    payload: [38 bytes hidden]
+   7  14:13:20.822  ICMP      192.0.2.10                203.0.113.20                 42  echo-request
+   8  14:13:20.959  ICMP      203.0.113.20              192.0.2.10                   42  echo-reply
+   9  14:13:21.096  TLS/TCP   192.0.2.10:51300          203.0.113.20:443             54  flags=S
+  10  14:13:21.233  UDP       192.0.2.10:51001          198.51.100.123:123           90
+
+======================================== SUMMARY ========================================
+Packets analysed : 10
+Total bytes      : 642
+By protocol      : TCP=3, ICMP=2, ARP=1, DNS=1, HTTP=1, TLS/TCP=1, UDP=1
+Top sources      : 192.0.2.10 (6), 203.0.113.20 (3), 192.0.2.1 (1)

@@ -1,0 +1,6 @@
+*.pcap
+*.pcapng
+__pycache__/
+*.pyc
+.venv/
+my_capture.*
